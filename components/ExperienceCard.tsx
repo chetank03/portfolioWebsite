@@ -22,7 +22,7 @@ export default function ExperienceCard({ experience }: Props) {
     >
       <div className="flex items-start gap-4">
         {experience.companyLogoUrl && (
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-darkGreen/20 bg-white p-1.5 shadow-sm">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-accent/20 bg-white p-1.5 shadow-sm">
             <Image
               src={experience.companyLogoUrl}
               alt={`${experience.company} logo`}
@@ -32,21 +32,21 @@ export default function ExperienceCard({ experience }: Props) {
             />
           </div>
         )}
-        <h3 className="font-serif text-xl font-semibold text-darkBlack md:text-2xl">
+        <h3 className="font-serif text-xl font-semibold text-ink md:text-2xl">
           {experience.jobTitle}{" "}
-          <span className="text-darkGreen">@ {experience.company}</span>
+          <span className="text-accent">@ {experience.company}</span>
         </h3>
       </div>
 
-      <p className="mt-3 font-mono text-xs text-grayColor md:text-sm">
+      <p className="mt-3 font-mono text-xs text-muted md:text-sm">
         {dateRange}
         {experience.location ? ` · ${experience.location}` : ""}
       </p>
 
       <ul className="mt-6 space-y-4">
         {experience.points.map((point, i) => (
-          <li key={i} className="flex gap-3 text-sm text-darkBlack md:text-base">
-            <span aria-hidden="true" className="mt-1 shrink-0 text-darkGreen">
+          <li key={i} className="flex gap-3 text-sm text-ink md:text-base">
+            <span aria-hidden="true" className="mt-1 shrink-0 text-accent">
               &#9656;
             </span>
             <span className="text-justify">{point}</span>
@@ -58,7 +58,7 @@ export default function ExperienceCard({ experience }: Props) {
         {experience.technologies.map((technology) => (
           <span
             key={technology._id}
-            className="rounded-full border border-darkGreen/30 bg-darkGreen/10 px-3 py-1 text-xs text-darkGreen md:text-sm"
+            className="rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-xs text-accent md:text-sm"
           >
             {technology.title}
           </span>

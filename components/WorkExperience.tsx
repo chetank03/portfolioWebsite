@@ -51,12 +51,12 @@ export default function WorkExperience({ experiences }: Props) {
     >
       <SectionHeading label="experience" />
 
-      <div className="flex flex-col gap-8 rounded-3xl border border-darkGreen/20 bg-darkBackground p-6 shadow-2xl shadow-darkBlack/10 md:flex-row md:gap-10 md:p-10">
+      <div className="flex flex-col gap-8 rounded-3xl border border-accent/20 bg-card p-6 shadow-2xl shadow-black/30 md:flex-row md:gap-10 md:p-10">
         <div
           role="tablist"
           aria-label="Roles"
           onKeyDown={onKeyDown}
-          className="flex shrink-0 overflow-x-auto border-b border-grayColor/20 md:w-56 md:flex-col md:overflow-visible md:border-b-0 md:border-l md:border-grayColor/20"
+          className="flex shrink-0 overflow-x-auto border-b border-muted/20 md:w-56 md:flex-col md:overflow-visible md:border-b-0 md:border-l md:border-muted/20"
         >
           {roles.map((role, i) => {
             const isActive = i === active;
@@ -75,8 +75,8 @@ export default function WorkExperience({ experiences }: Props) {
                 onClick={() => setActive(i)}
                 className={`whitespace-nowrap border-b-2 px-4 py-3 text-left font-sans text-sm transition-colors md:-ml-px md:border-b-0 md:border-l-2 ${
                   isActive
-                    ? "border-darkGreen text-darkGreen"
-                    : "border-transparent text-grayColor hover:text-darkBlack"
+                    ? "border-accent text-accent"
+                    : "border-transparent text-muted hover:text-ink"
                 }`}
               >
                 {role.jobTitle}

@@ -33,7 +33,7 @@ export default function Hero({ pageInfo, socials }: Props) {
           cy="100"
           r="85"
           fill="none"
-          stroke="#2B2A25"
+          stroke="#EDE6D8"
           strokeWidth="6"
           strokeLinecap="round"
           strokeDasharray="500 34"
@@ -46,29 +46,29 @@ export default function Hero({ pageInfo, socials }: Props) {
           <SocialIcon
             key={social._id}
             url={social.url}
-            fgColor="#6C6555"
+            fgColor="#B0A995"
             bgColor="transparent"
             className="!h-10 !w-10"
           />
         ))}
       </div>
 
-      <div className="relative flex h-32 w-32 items-center justify-center rounded-full border border-darkGreen/30 bg-darkBackground text-5xl font-serif font-semibold text-darkGreen shadow-2xl shadow-darkGreen/20">
+      <div className="relative flex h-32 w-32 items-center justify-center rounded-full border border-accent/30 bg-card text-5xl font-serif font-semibold text-accent shadow-2xl shadow-accent/20">
         CK
       </div>
 
       <div className="z-20">
-        <p className="text-sm uppercase text-grayColor pb-4 tracking-[10px] md:tracking-[15px]">
+        <p className="text-sm uppercase text-muted pb-4 tracking-[10px] md:tracking-[15px]">
           {pageInfo?.role}
         </p>
-        <h1 className="px-6 font-serif text-3xl font-semibold text-darkBlack md:px-16 md:text-5xl lg:text-6xl">
-          hi, <span className="text-darkGreen">chetan</span> here.
+        <h1 className="px-6 font-serif text-3xl font-semibold text-ink md:px-16 md:text-5xl lg:text-6xl">
+          hi, <span className="text-accent">chetan</span> here.
           {/* Decorative, so kept out of the heading's accessible name. */}
           <span aria-hidden="true">
-            <Cursor cursorColor="#496747" />
+            <Cursor cursorColor="#9DBB93" />
           </span>
         </h1>
-        <p className="mx-auto mt-6 max-w-2xl px-6 text-sm text-grayColor md:text-lg">
+        <p className="mx-auto mt-6 max-w-2xl px-6 text-sm text-muted md:text-lg">
           {text}
         </p>
 

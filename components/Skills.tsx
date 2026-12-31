@@ -17,7 +17,7 @@ export default function Skills({ skills }: Props) {
     >
       <SectionHeading label="skills" />
 
-      <p className="-mt-8 mb-10 uppercase tracking-[3px] text-grayColor text-sm">
+      <p className="-mt-8 mb-10 uppercase tracking-[3px] text-muted text-sm">
         Hover over a skill for current proficiency
       </p>
 
@@ -31,17 +31,17 @@ export default function Skills({ skills }: Props) {
         ))}
       </div>
 
-      <div className="mt-12 space-y-8 border-t border-grayColor/40 pt-8">
+      <div className="mt-12 space-y-8 border-t border-muted/40 pt-8">
         {skillGroups.map((group) => (
           <div key={group.label}>
-            <h3 className="font-sans text-xs uppercase tracking-widest text-grayColor">
+            <h3 className="font-sans text-xs uppercase tracking-widest text-muted">
               {group.label}
             </h3>
             <div className="mt-4 flex flex-wrap gap-2">
               {group.items.map((item) => (
                 <span
                   key={item}
-                  className="rounded-full border border-darkGreen/30 bg-darkGreen/10 px-3 py-1 text-sm text-darkGreen"
+                  className="rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-sm text-accent"
                 >
                   {item}
                 </span>

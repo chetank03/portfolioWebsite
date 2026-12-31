@@ -29,11 +29,11 @@ export default function About({ pageInfo }: Props) {
             opacity: 1,
           }}
           viewport={{ once: true }}
-          className="flex h-52 w-52 flex-shrink-0 items-center justify-center rounded-full border border-darkGreen/30 bg-gradient-to-br from-darkBackground to-darkGreen/20 shadow-2xl shadow-darkGreen/10 md:h-64 md:w-64 md:rounded-lg xl:h-[600px] xl:w-[500px]"
+          className="flex h-52 w-52 flex-shrink-0 items-center justify-center rounded-full border border-accent/30 bg-gradient-to-br from-card to-accent/20 shadow-2xl shadow-accent/10 md:h-64 md:w-64 md:rounded-lg xl:h-[600px] xl:w-[500px]"
         >
           <div className="text-center px-8">
-            <p className="text-6xl xl:text-8xl font-serif font-semibold text-darkGreen">CK</p>
-            <p className="mt-4 text-sm md:text-base uppercase tracking-[8px] text-grayColor">
+            <p className="text-6xl xl:text-8xl font-serif font-semibold text-accent">CK</p>
+            <p className="mt-4 text-sm md:text-base uppercase tracking-[8px] text-muted">
               Software Engineer
             </p>
           </div>
@@ -41,7 +41,7 @@ export default function About({ pageInfo }: Props) {
         <div className="space-y-5 md:space-y-10 px-0 md:px-10">
           <h3 className="text-xl md:text-4xl font-serif font-semibold">
             Here is a{" "}
-            <span className=" underline decoration-darkGreen/50">little</span>{" "}
+            <span className=" underline decoration-accent/50">little</span>{" "}
             background
           </h3>
           <p className="text-sm md:text-lg lg:text-lg text-justify">

@@ -28,10 +28,10 @@ export default function Education({ education }: Props) {
           .map((item) => (
             <article
               key={item._id}
-              className="flex h-full flex-col items-center rounded-3xl border border-darkGreen/20 bg-darkBackground p-6 text-center shadow-2xl shadow-darkBlack/10"
+              className="flex h-full flex-col items-center rounded-3xl border border-accent/20 bg-card p-6 text-center shadow-2xl shadow-black/30"
             >
               {item.logoUrl && (
-                <div className="mb-5 flex h-24 w-40 items-center justify-center rounded-2xl border border-darkGreen/20 bg-white px-4 shadow-lg shadow-darkGreen/10">
+                <div className="mb-5 flex h-24 w-40 items-center justify-center rounded-2xl border border-accent/20 bg-white px-4 shadow-lg shadow-accent/10">
                   <Image
                     src={item.logoUrl}
                     alt={`${item.school} logo`}
@@ -41,13 +41,13 @@ export default function Education({ education }: Props) {
                   />
                 </div>
               )}
-              <p className="text-sm uppercase tracking-[6px] text-grayColor">
+              <p className="text-sm uppercase tracking-[6px] text-muted">
                 {item.school}
               </p>
-              <h3 className="mt-3 text-xl md:text-2xl font-serif font-semibold text-darkBlack">
+              <h3 className="mt-3 text-xl md:text-2xl font-serif font-semibold text-ink">
                 {item.degree}
               </h3>
-              <p className="mt-3 text-sm md:text-base text-grayColor">
+              <p className="mt-3 text-sm md:text-base text-muted">
                 {item.location} | {formatMonthYear(item.dateStarted)} -{" "}
                 {formatMonthYear(item.dateEnded)}
                 {item.gpa ? ` | GPA ${item.gpa}` : ""}
@@ -56,7 +56,7 @@ export default function Education({ education }: Props) {
                 {item.coursework.map((course) => (
                   <span
                     key={course}
-                    className="rounded-full border border-darkGreen/30 bg-darkGreen/10 px-3 py-1 text-sm text-darkGreen"
+                    className="rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-sm text-accent"
                   >
                     {course}
                   </span>

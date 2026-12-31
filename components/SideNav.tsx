@@ -48,12 +48,12 @@ export default function SideNav() {
             <span
               aria-hidden="true"
               className={`h-2 w-2 shrink-0 rounded-full transition-all duration-300 ${
-                isActive ? "scale-150 bg-darkGreen" : "bg-grayColor/80"
+                isActive ? "scale-150 bg-accent" : "bg-muted/80"
               }`}
             />
             <span
               className={`pointer-events-none absolute left-full whitespace-nowrap font-sans text-xs uppercase tracking-widest opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 ${
-                isActive ? "text-darkGreen" : "text-grayColor"
+                isActive ? "text-accent" : "text-muted"
               }`}
             >
               {section.label}
