@@ -45,7 +45,7 @@ export default function ExperienceCard({ experience }: Props) {
 
       <ul className="mt-6 space-y-4">
         {experience.points.map((point, i) => (
-          <li key={i} className="flex gap-3 text-sm text-ink md:text-base">
+          <li key={i} className="flex gap-3 text-base text-ink">
             <span aria-hidden="true" className="mt-1 shrink-0 text-accent">
               &#9656;
             </span>

@@ -1,6 +1,8 @@
 import Image from "next/image";
+import Link from "next/link";
 import React from "react";
 import { Project } from "../typings";
+import { projectPath } from "../utils/projectPath";
 
 type Props = { project: Project };
 
@@ -25,11 +27,11 @@ export default function ProjectCard({ project }: Props) {
         {project.title}
       </h3>
 
-      <p className="mt-3 text-sm text-ink md:text-base">{project.summary}</p>
-      <p className="mt-3 text-sm leading-relaxed text-muted md:text-base">
+      <p className="mt-3 text-base text-ink">{project.summary}</p>
+      <p className="mt-3 text-base leading-relaxed text-muted">
         {project.details}
       </p>
-      <p className="mt-3 text-sm font-semibold text-accent md:text-base">
+      <p className="mt-3 text-base font-semibold text-accent">
         {project.result}
       </p>
 
@@ -44,8 +46,17 @@ export default function ProjectCard({ project }: Props) {
         ))}
       </div>
 
-      {(project.linkToBuild || project.liveUrl) && (
+      {(project.story || project.linkToBuild || project.liveUrl) && (
         <div className="mt-auto flex flex-wrap gap-6 pt-6">
+          {project.story && (
+            <Link
+              href={projectPath(project)}
+              aria-label={`Read more about ${project.title}`}
+              className="font-sans text-sm uppercase tracking-widest text-accent transition-colors hover:text-ink"
+            >
+              Read more →
+            </Link>
+          )}
           {project.linkToBuild && (
             <a
               href={project.linkToBuild}

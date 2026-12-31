@@ -170,7 +170,21 @@ export const projects: Project[] = [
     summary:
       "Post-trains a 0.5B parameter language model to do multi-step arithmetic, using GRPO under a 1M trainable parameter budget.",
     details:
-      "The model first learns from step-by-step solutions it wrote itself, kept only when the final answer is right, then improves through reinforcement learning. Over 60+ logged runs, I traced the remaining errors to four-digit subtraction.",
+      "One training run collapsed and answered 903 to every question.",
+    story: [
+      {
+        heading: "The problem",
+        text: "A 0.5B parameter language model is bad at arithmetic. On the harder questions, written as A * BC - D, it got 3% right. This was a course project at NYU with a strict limit: I could train at most one million parameters.",
+      },
+      {
+        heading: "How it works",
+        text: "The model solves each question in small steps, and I keep only the solutions that end on the right answer. It trains on those first, then with GRPO, which rewards correct answers. The improved model then writes better solutions for the next round. The final adapter has 946,176 trainable parameters.",
+      },
+      {
+        heading: "What went wrong",
+        text: "One run fell apart and answered 903 to everything. That number came from the example in its own prompt. I also tried other ways of writing out the steps, like working through the digits from right to left, and that scored worse. Most of the mistakes that remain are in the last subtraction, where the numbers have four digits.",
+      },
+    ],
     result:
       "Validation accuracy from 48% to 100%, and 0.998 on the private Kaggle leaderboard.",
     technologies: [
@@ -193,7 +207,21 @@ export const projects: Project[] = [
     summary:
       "C++17 pricing engine for American and European options, checked against Black-Scholes.",
     details:
-      "Removing two power calculations from every node gave the 109x speedup, and keeping one level of the tree instead of all of it cut the memory. The 30 automated checks also exposed a bug that let negative probabilities through and corrupted prices.",
+      "Cutting the memory about 25,000 times over didn't make it any faster. Removing two pow calls did.",
+    story: [
+      {
+        heading: "Where it started",
+        text: "This began as financial computing coursework at NYU, and the pricing structure comes from that assignment. I added the tests, the benchmark, the low-memory version and the automated checks afterwards.",
+      },
+      {
+        heading: "Making it fast",
+        text: "The original kept the whole price tree in memory, which took 9.7 GB at 50,000 steps. Keeping one level at a time brought that down to 0.4 MB, but the run time didn't move. Both versions still visited every node, and every node called pow twice. Taking those calls out made it 109 times faster.",
+      },
+      {
+        heading: "The bug that hid",
+        text: "The check for impossible markets only tested one side. Some inputs produced a probability of -0.5, and the engine priced the option anyway without an error. The test suite now covers that, and compares prices with Black-Scholes.",
+      },
+    ],
     result:
       "A 50,000-step run went from 173 to 1.6 seconds, and from 9.7 GB to 0.4 MB of memory.",
     technologies: [
@@ -216,7 +244,21 @@ export const projects: Project[] = [
     summary:
       "Predicts which US mortgages will fall seriously behind in the next 12 months, from 36 quarters of Freddie Mac loan data. Built in a team of three.",
     details:
-      "PySpark, Hadoop and Hive turn the raw loan files into one table with a row per loan per year. Every model is tested only on later years than it was trained on. The best pandemic score came from a GRU sequence model that had seen nothing after 2019.",
+      "Trained on years that included Hurricane Katrina, the models flagged Louisiana and missed Florida.",
+    story: [
+      {
+        heading: "The problem",
+        text: "Which US mortgages will fall 90 days behind, or default, in the next 12 months? We used Freddie Mac loans from 2005 to 2008 and 2018 to 2022, so the models had to face both the housing crash and the pandemic. It was a Big Data course project in a team of three.",
+      },
+      {
+        heading: "How it was built",
+        text: "Hadoop, Spark and Hive ran on a university cluster with a 20 GB storage limit. The data went in one quarter at a time: load it, check the row counts, delete the raw text, start the next. That became 72.1 million rows, one per loan per year.",
+      },
+      {
+        heading: "What the models got wrong",
+        text: "Models trained on outcomes up to 2006 ranked the risky 2007 loans well, but predicted that 1.7% would default when 4.3% did. They also pointed at the wrong states. Katrina was in the training years, so they flagged Louisiana, Mississippi and Alabama and missed Nevada, Florida, Arizona and California.",
+      },
+    ],
     result:
       "72.1M row panel, and 0.87 ROC-AUC on the 2020-21 pandemic slice.",
     technologies: [
@@ -241,7 +283,21 @@ export const projects: Project[] = [
     summary:
       "Web app that turns a subset of BigSMILES polymer notation into an interactive graph, with formula and weight for each unit.",
     details:
-      "I wrote the parser and documented exactly which notation it supports, and RDKit works out the chemistry. API and browser tests run in CI, where an accessibility audit caught a real colour contrast failure.",
+      "An early version quietly drew the bond around the polymer and skipped it.",
+    story: [
+      {
+        heading: "The problem",
+        text: "A polymer isn't one molecule. It's a family of chains built from repeating units, and BigSMILES is a way to write that down as text. An ordinary molecule viewer flattens it and loses the polymer. This one draws the repeating units as nested boxes. It covers a documented part of the notation.",
+      },
+      {
+        heading: "How it works",
+        text: "A Python parser turns the text into a graph, and if there's a typo it points at the exact character. RDKit works out the formula and weight of each unit. The graph library was most of the JavaScript, so it now loads only when it's needed. That cut the first download from 632 KB to 197 KB, and a test fails if the split is ever undone.",
+      },
+      {
+        heading: "The bug that hid",
+        text: "An early version joined the atom before the polymer straight to the atom after it, with no error. That case has its own test now. The accessibility audit also caught text that was too faint to read, which I fixed.",
+      },
+    ],
     result:
       "Cut the initial JavaScript bundle 69%, from 632 KB to 197 KB.",
     technologies: [
@@ -264,7 +320,21 @@ export const projects: Project[] = [
     summary:
       "Tests whether a small transformer trained to predict planetary orbits really learns physics, by reproducing and extending an ICML 2026 paper.",
     details:
-      "Over 151 training runs, I compared trained networks with untrained ones. Orbit shape could be read almost as well before any training, so it says little about what the model learned. The force of gravity, seen from two past positions, was learned.",
+      "The shape of the orbit was readable before I trained anything.",
+    story: [
+      {
+        heading: "The question",
+        text: "A 2026 paper trained a small transformer to predict planetary orbits, and found physics inside it: the force of gravity when it sees two past positions, and the shape of the orbit when it sees a hundred. I asked how much of that is there before any training.",
+      },
+      {
+        heading: "What I found",
+        text: "I ran the same tests on trained and untrained networks, across 151 training runs. Orbit shape scored 0.995 before training and 0.998 after, so training added very little. Force was different: the error fell from 24 to 53% before training to 5 to 13% after. Changing the network's force reading also moved its predictions the way physics says, so it does use something like force. How it computes that is still open.",
+      },
+      {
+        heading: "What went wrong",
+        text: "The same analysis gave different scores on different machines. The cause was rounding: 32-bit numbers weren't precise enough for the untrained network. Switching the analysis to 64-bit fixed it.",
+      },
+    ],
     result:
       "Editing the network's force reading moved its predictions the way physics says; random edits of the same size did not.",
     technologies: [
@@ -283,7 +353,21 @@ export const projects: Project[] = [
     summary:
       "ML platform for transaction categorisation, anomaly detection and forecasting in a finance app. I owned training in a team of three.",
     details:
-      "Every retrained model is scored in MLflow and blocked from release if it falls short. Training runs on Ray Train and resumes after an interruption instead of starting over, and Grafana tracks model versions, prediction volume and latency.",
+      "If a retrained model gets noticeably worse at any one category, the old one stays.",
+    story: [
+      {
+        heading: "The problem",
+        text: "Actual Budget is an open source personal finance app. Three of us added machine learning to it: sorting transactions into categories, flagging unusual ones and forecasting monthly spending. I owned training.",
+      },
+      {
+        heading: "How it works",
+        text: "The model that sorts transactions retrains every week, or sooner once users have made 50 corrections. A new version has to reach a minimum score, beat the current one and hold up in every category. If it fails, nothing changes for the user. That check stopped two weak models.",
+      },
+      {
+        heading: "The messy part",
+        text: "Bank exports spell shop names in all sorts of ways, so the training data includes altered versions of each name, with abbreviations and missing vowels. That data was synthetic, so the check also scores each model on real corrections once there are enough of them.",
+      },
+    ],
     result:
       "The MLflow quality gate caught 2 weak retrained models before deploy.",
     technologies: [

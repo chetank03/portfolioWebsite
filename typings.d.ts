@@ -62,7 +62,10 @@ export interface Project extends SanityBody {
     /** Screenshot or chart shown on the card; only real output, never a mock-up. */
     preview?: { src: string; alt: string };
     summary: string;
+    /** Featured projects: a one-line hook. Others: a short paragraph. */
     details: string;
+    /** Sections of the project's own page; only facts the repository backs up. */
+    story?: { heading: string; text: string }[];
     result: string;
     technologies: Technology[];
 }

@@ -47,7 +47,7 @@ export default function Education({ education }: Props) {
               <h3 className="mt-3 text-xl md:text-2xl font-serif font-semibold text-ink">
                 {item.degree}
               </h3>
-              <p className="mt-3 text-sm md:text-base text-muted">
+              <p className="mt-3 text-base text-muted">
                 {item.location} | {formatMonthYear(item.dateStarted)} -{" "}
                 {formatMonthYear(item.dateEnded)}
                 {item.gpa ? ` | GPA ${item.gpa}` : ""}
