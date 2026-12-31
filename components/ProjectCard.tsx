@@ -26,6 +26,9 @@ export default function ProjectCard({ project }: Props) {
       </h3>
 
       <p className="mt-3 text-sm text-ink md:text-base">{project.summary}</p>
+      <p className="mt-3 text-sm leading-relaxed text-muted md:text-base">
+        {project.details}
+      </p>
       <p className="mt-3 text-sm font-semibold text-accent md:text-base">
         {project.result}
       </p>

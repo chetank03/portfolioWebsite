@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="960" height="600" font-family="'Noto Sans', system-ui, sans-serif">
+<title>Probe accuracy before and after training</title>
+<rect width="480" height="300" fill="#1E211C"/>
+<text x="24" y="34" font-size="19" fill="#EDE6D8" text-anchor="start" font-weight="600">How well physics can be read from the network</text>
+<text x="24" y="60" font-size="16" fill="#B0A995" text-anchor="start" font-weight="400">Held-out probe R², where 1.00 is perfect</text>
+<rect x="24" y="74" width="14" height="14" rx="3" fill="#7E7A6C"/><text x="45" y="87" font-size="17" fill="#B0A995" text-anchor="start" font-weight="400">Before training</text>
+<rect x="196" y="74" width="14" height="14" rx="3" fill="#9DBB93"/><text x="217" y="87" font-size="17" fill="#B0A995" text-anchor="start" font-weight="400">After training</text>
+<path d="M60 256v-125.3q0 -4 4 -4h62q4 0 4 4v125.3z" fill="#7E7A6C"/>
+<path d="M134 256v-125.7q0 -4 4 -4h62q4 0 4 4v125.7z" fill="#9DBB93"/>
+<text x="95" y="118.65" font-size="17" fill="#EDE6D8" text-anchor="middle" font-weight="600">0.995</text>
+<text x="169" y="118.25999999999999" font-size="17" fill="#EDE6D8" text-anchor="middle" font-weight="600">0.998</text>
+<text x="132" y="282" font-size="17" fill="#B0A995" text-anchor="middle" font-weight="400">Orbit shape</text>
+<path d="M270 256v-106.8q0 -4 4 -4h62q4 0 4 4v106.8z" fill="#7E7A6C"/>
+<path d="M344 256v-120.7q0 -4 4 -4h62q4 0 4 4v120.7z" fill="#9DBB93"/>
+<text x="305" y="137.24" font-size="17" fill="#EDE6D8" text-anchor="middle" font-weight="600">0.85</text>
+<text x="379" y="123.32999999999998" font-size="17" fill="#EDE6D8" text-anchor="middle" font-weight="600">0.96</text>
+<text x="342" y="282" font-size="17" fill="#B0A995" text-anchor="middle" font-weight="400">Force</text>
+<path d="M24 256.5H456" stroke="#B0A995" stroke-opacity=".5"/>
+</svg>

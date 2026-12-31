@@ -51,3 +51,9 @@ data/portfolioData.ts
 ```
 
 Update that file to change experience, education, projects, skills, social links, or contact information.
+
+The resume page (`/resume`) shows a picture of `public/Chetan_Kodeboyina_Resume.pdf`. After replacing the PDF, regenerate the picture (needs poppler and libwebp):
+
+```bash
+pdftoppm -r 200 -png -singlefile public/Chetan_Kodeboyina_Resume.pdf resume && cwebp -q 88 resume.png -o public/resume.webp && rm resume.png
+```

@@ -5,7 +5,7 @@ import SectionHeading from "./SectionHeading";
 
 type Props = { projects: Project[] };
 
-const FEATURED_COUNT = 4;
+const FEATURED_COUNT = 6;
 
 export default function Projects({ projects }: Props) {
   const featured = projects.slice(0, FEATURED_COUNT);
