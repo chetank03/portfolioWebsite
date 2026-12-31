@@ -3,16 +3,19 @@
 @tailwind utilities;
 
 body {
-  background: #ede6d8;
+  background: #1e211c;
+  color-scheme: dark;
   font-family: "Noto Sans JP", sans-serif;
 }
 
-@layer components {
-  .heroButton {
-    @apply px-3 md:px-6 py-2 border border-darkGreen/20 rounded-full uppercase text-xs tracking-widest text-grayColor transition-all hover:border-darkGreen/70 hover:text-darkGreen;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
+}
 
+@layer components {
   .contactInput {
-    @apply outline-none bg-darkBackground rounded-lg border border-darkGreen/10 border-b-2 px-6 py-3 md:py-4 text-darkBlack placeholder-grayColor/70 transition-all focus:border-darkGreen/60 focus:text-darkBlack hover:border-darkGreen/40;
+    @apply outline-none bg-card rounded-lg border border-accent/10 border-b-2 px-6 py-3 md:py-4 text-ink placeholder-muted/70 transition-all focus:border-accent/60 focus:text-ink hover:border-accent/40;
   }
 }

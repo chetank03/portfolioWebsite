@@ -1,98 +1,43 @@
-import Link from "next/link";
 import React from "react";
-import { Cursor, useTypewriter } from "react-simple-typewriter";
-import { PageInfo, Social } from "../typings";
-import BackgroundCircles from "./BackgroundCircles";
-import { SocialIcon } from "react-social-icons";
+import Lattice from "./Lattice";
 
-type Props = { pageInfo: PageInfo; socials: Social[] };
-
-export default function Hero({ pageInfo, socials }: Props) {
-  const [text] = useTypewriter({
-    words: [
-      "I build software with real technical depth.",
-      "I work across ML systems and product engineering.",
-      "I like shipping systems that can be inspected.",
-      "I am still a student and I still build seriously.",
-    ],
-    loop: true,
-    delaySpeed: 2000,
-  });
-
+export default function Hero() {
   return (
-    <div className="relative h-screen flex flex-col space-y-8 items-center justify-center text-center overflow-hidden">
-      <BackgroundCircles />
-
-      <svg
-        viewBox="0 0 200 200"
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 opacity-[0.06] md:h-[520px] md:w-[520px]"
-      >
-        <circle
-          cx="100"
-          cy="100"
-          r="85"
-          fill="none"
-          stroke="#2B2A25"
-          strokeWidth="6"
-          strokeLinecap="round"
-          strokeDasharray="500 34"
-          transform="rotate(-100 100 100)"
-        />
-      </svg>
-
-      <div className="absolute left-6 top-8 z-20 flex items-center justify-start gap-3 px-5 md:left-16 xl:left-24">
-        {socials.map((social) => (
-          <SocialIcon
-            key={social._id}
-            url={social.url}
-            fgColor="#6C6555"
-            bgColor="transparent"
-            className="!h-10 !w-10"
-          />
-        ))}
-      </div>
-
-      <div className="relative flex h-32 w-32 items-center justify-center rounded-full border border-darkGreen/30 bg-darkBackground text-5xl font-serif font-semibold text-darkGreen shadow-2xl shadow-darkGreen/20">
-        CK
-      </div>
-
-      <div className="z-20">
-        <p className="text-sm uppercase text-grayColor pb-4 tracking-[10px] md:tracking-[15px]">
-          {pageInfo?.role}
-        </p>
-        <h1 className="px-6 font-serif text-3xl font-semibold text-darkBlack md:px-16 md:text-5xl lg:text-6xl">
-          hi, <span className="text-darkGreen">chetan</span> here.
-          {/* Decorative, so kept out of the heading's accessible name. */}
-          <span aria-hidden="true">
-            <Cursor cursorColor="#496747" />
-          </span>
+    <div className="mx-auto grid min-h-screen max-w-6xl content-center items-center gap-10 px-6 pb-16 pt-28 md:grid-cols-2 md:gap-14 md:px-16">
+      <div className="md:order-2">
+        <h1 className="font-serif text-5xl font-semibold leading-tight text-ink lg:text-6xl">
+          Chetan <span className="text-accent">Kodeboyina</span>
         </h1>
-        <p className="mx-auto mt-6 max-w-2xl px-6 text-sm text-grayColor md:text-lg">
-          {text}
+        <p className="mt-6 max-w-lg text-base leading-relaxed text-muted md:text-lg">
+          New grad software and ML engineer in New York, finishing an MS at NYU
+          in May 2027. I build backend services and machine learning systems,
+          and track down why slow things are slow. Open to full-time roles.
         </p>
 
-        <div className="flex flex-wrap items-center justify-center gap-3 px-6 pt-8 md:gap-4">
-          <Link href="#about">
-            <button className="heroButton">About</button>
-          </Link>
-          <Link href="#experience">
-            <button className="heroButton">Experience</button>
-          </Link>
-          <Link href="#education">
-            <button className="heroButton">Education</button>
-          </Link>
-          <Link href="#skills">
-            <button className="heroButton">Skills</button>
-          </Link>
-          <Link href="#projects">
-            <button className="heroButton">Projects</button>
-          </Link>
-          <Link href="#contact">
-            <button className="heroButton">Contact</button>
-          </Link>
+        <div className="mt-10 flex flex-wrap gap-3 md:gap-4">
+          <a
+            href="/Chetan_Kodeboyina_Resume.pdf"
+            download
+            className="rounded-full border border-accentSoft bg-accentSoft px-6 py-3 text-sm font-semibold text-page transition-colors hover:border-accent hover:bg-accent"
+          >
+            Download resume
+          </a>
+          <a
+            href="#projects"
+            className="rounded-full border border-accent/60 px-6 py-3 text-sm font-semibold text-accent transition-colors hover:border-accent hover:bg-accent/10"
+          >
+            View projects
+          </a>
         </div>
       </div>
+
+      <figure className="mx-auto w-full max-w-xs md:order-1 md:max-w-none">
+        <Lattice />
+        <figcaption className="mt-4 text-center text-xs text-muted">
+          A binomial lattice, as in my option pricing engine. Move over it to
+          tilt the odds.
+        </figcaption>
+      </figure>
     </div>
   );
 }

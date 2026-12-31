@@ -1,5 +1,5 @@
 import React from "react";
-import { PhoneIcon, MapPinIcon, EnvelopeIcon } from "@heroicons/react/24/solid";
+import { MapPinIcon, EnvelopeIcon } from "@heroicons/react/24/solid";
 import { useForm, SubmitHandler } from "react-hook-form";
 import { PageInfo } from "../typings";
 import SectionHeading from "./SectionHeading";
@@ -18,7 +18,7 @@ type Inputs = {
 export default function ContactMe({ pageInfo }: Props) {
   const { register, handleSubmit } = useForm<Inputs>();
   const onSubmit: SubmitHandler<Inputs> = (formData) => {
-    window.location.href = `mailto:${pageInfo.email}?subject=${formData.subject}&body=Hi, my name is ${formData.name}. You can reach me at ${formData.email}. ${formData.message}`;
+    window.location.href = `mailto:${pageInfo.email}?subject=${encodeURIComponent(formData.subject)}&body=${encodeURIComponent(`Hi, my name is ${formData.name}. You can reach me at ${formData.email}. ${formData.message}`)}`;
   };
 
   return (
@@ -27,21 +27,17 @@ export default function ContactMe({ pageInfo }: Props) {
 
       <div className="mx-auto flex flex-col space-y-4 md:space-y-5 lg:space-y-6 xl:space-y-6 2xl:space-y-10">
         <h3 className="text-xl md:text-2xl lg:text-3xl 2xl:text-4xl font-serif font-semibold text-center">
-          I have got just what you need.{" "}
-          <span className="decoration-darkGreen/50 underline">Lets talk.</span>
+          Hiring for software or ML?{" "}
+          <span className="decoration-accent/50 underline">Email me.</span>
         </h3>
 
         <div className="space-y-1 md:space-y-3 lg:space-y-3 xl:space-y-3 2xl:space-y-5">
           <div className="flex items-center space-x-5 justify-center">
-            <PhoneIcon className="text-darkGreen h-7 w-7 animate-pulse" />
-            <p className="text-lg md:text-2xl lg:text-2xl">{pageInfo.phoneNumber}</p>
-          </div>
-          <div className="flex items-center space-x-5 justify-center">
-            <EnvelopeIcon className="text-darkGreen h-7 w-7 animate-pulse" />
+            <EnvelopeIcon className="text-accent h-7 w-7 animate-pulse" />
             <p className="text-lg md:text-2xl lg:text-2xl">{pageInfo.email}</p>
           </div>
           <div className="flex items-center space-x-5 justify-center">
-            <MapPinIcon className="text-darkGreen h-7 w-7 animate-pulse" />
+            <MapPinIcon className="text-accent h-7 w-7 animate-pulse" />
             <p className="text-lg md:text-2xl lg:text-2xl">{pageInfo.address}</p>
           </div>
         </div>
@@ -75,7 +71,7 @@ export default function ContactMe({ pageInfo }: Props) {
             placeholder="Message"
             className="contactInput"
           />
-          <button className="bg-lightGreen py-3 md:py-5 px-10 rounded-lg text-darkBlack font-bold text-lg transition hover:bg-darkGreen">
+          <button className="bg-accentSoft py-3 md:py-5 px-10 rounded-lg text-page font-bold text-lg transition hover:bg-accent">
             {" "}
             Submit
           </button>

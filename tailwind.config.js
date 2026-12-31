@@ -8,12 +8,12 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        lightGreen: "#7C9473",
-        darkGreen: "#496747",
-        lightBackground: "#EDE6D8",
-        darkBackground: "#E2D9C6",
-        darkBlack: "#2B2A25",
-        grayColor: "#645E4F",
+        accentSoft: "#8BA882",
+        accent: "#9DBB93",
+        page: "#1E211C",
+        card: "#282C25",
+        ink: "#EDE6D8",
+        muted: "#B0A995",
         yellowColor: "#C9A15A",
       },
       fontFamily: {

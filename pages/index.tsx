@@ -8,6 +8,7 @@ import Skills from "../components/Skills";
 import Projects from "../components/Projects";
 import ContactMe from "../components/ContactMe";
 import SideNav from "../components/SideNav";
+import TopNav from "../components/TopNav";
 import Link from "next/link";
 import { ArrowUpIcon } from "@heroicons/react/24/solid";
 import {
@@ -18,6 +19,11 @@ import {
   skills,
   socials,
 } from "../data/portfolioData";
+
+const SITE_URL = "https://www.chetankodeboyina.com";
+const TITLE = "Chetan Kodeboyina | Portfolio";
+const DESCRIPTION =
+  "New grad software and ML engineer, NYU MS, May 2027. Backend services, performance work and machine learning, with measured results.";
 
 type Props = {
   pageInfo: PageInfo;
@@ -30,7 +36,7 @@ type Props = {
 
 const Home = ({ pageInfo, experiences, education, projects, skills, socials }: Props) => {
   return (
-    <div className="bg-lightBackground bg-[radial-gradient(circle_at_top,#FDFAF3_0%,#EDE6D8_42%,#E2D9C6_100%)] text-darkBlack overflow-x-hidden z-0">
+    <div className="bg-page bg-[radial-gradient(circle_at_top,#2B3028_0%,#1E211C_42%,#171A15_100%)] text-ink overflow-x-hidden z-0">
       <Head>
         <link
           rel="apple-touch-icon"
@@ -50,51 +56,62 @@ const Home = ({ pageInfo, experiences, education, projects, skills, socials }: P
           href="/favicon-16x16.png"
         />
         <link rel="manifest" href="/site.webmanifest" />
-        <title>Chetan Kodeboyina | Portfolio</title>
+        <title>{TITLE}</title>
+        <meta name="description" content={DESCRIPTION} />
+        <link rel="canonical" href={SITE_URL} />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={SITE_URL} />
+        <meta property="og:title" content={TITLE} />
+        <meta property="og:description" content={DESCRIPTION} />
+        <meta property="og:image" content={`${SITE_URL}/og.png`} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta name="twitter:card" content="summary_large_image" />
       </Head>
 
       <a
         href="#hero"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:border focus:border-darkGreen/40 focus:bg-darkBackground focus:px-4 focus:py-2 focus:font-sans focus:text-sm focus:text-darkBlack"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:border focus:border-accent/40 focus:bg-card focus:px-4 focus:py-2 focus:font-sans focus:text-sm focus:text-ink"
       >
         Skip to content
       </a>
 
+      <TopNav socials={socials} />
       <SideNav />
 
       {/* Hero */}
       <section id="hero" tabIndex={-1} className="outline-none">
-        <Hero pageInfo={pageInfo} socials={socials} />
+        <Hero />
       </section>
 
       <main>
         {/* About */}
-        <section id="about" className="border-t border-grayColor/40">
+        <section id="about" className="border-t border-muted/40">
           <About pageInfo={pageInfo} />
         </section>
 
         {/* Experiences */}
-        <section id="experience" className="border-t border-grayColor/40">
+        <section id="experience" className="border-t border-muted/40">
           <WorkExperience experiences={experiences} />
         </section>
 
         {/* Education */}
-        <section id="education" className="border-t border-grayColor/40">
+        <section id="education" className="border-t border-muted/40">
           <Education education={education} />
         </section>
 
         {/* Skills */}
-        <section id="skills" className="border-t border-grayColor/40">
+        <section id="skills" className="border-t border-muted/40">
           <Skills skills={skills} />
         </section>
 
         {/* Projects */}
-        <section id="projects" className="border-t border-grayColor/40">
+        <section id="projects" className="border-t border-muted/40">
           <Projects projects={projects} />
         </section>
 
         {/* Contact */}
-        <section id="contact" className="border-t border-grayColor/40">
+        <section id="contact" className="border-t border-muted/40">
           <ContactMe pageInfo={pageInfo} />
         </section>
       </main>
@@ -102,8 +119,8 @@ const Home = ({ pageInfo, experiences, education, projects, skills, socials }: P
       <Link href="#hero" aria-label="Back to top">
         <footer className="sticky bottom-5 z-30 flex w-full cursor-pointer justify-end pr-5 md:pr-10">
           <div className="flex items-center justify-center">
-            <div className="h-10 w-10 bg-darkGreen/80 rounded-full flex items-center justify-center shadow-lg shadow-darkGreen/20">
-              <ArrowUpIcon className="h-6 w-6 text-white animate-pulse" />
+            <div className="h-10 w-10 bg-accent/80 rounded-full flex items-center justify-center shadow-lg shadow-accent/20">
+              <ArrowUpIcon className="h-6 w-6 text-page animate-pulse" />
             </div>
           </div>
         </footer>

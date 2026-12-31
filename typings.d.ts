@@ -23,14 +23,12 @@ export interface PageInfo extends SanityBody {
     role: string;
     heroImage: Image | null;
     name: string;
-    phoneNumber: string;
     profilePic: Image | null;
 }
 
 export interface Technology extends SanityBody {
     _type: 'technology';
     image: Image | null;
-    progress: number;
     title: string;
 }
 
@@ -38,7 +36,6 @@ export interface Skill extends SanityBody {
     _type: 'skill';
     image: Image | null;
     iconUrl?: string;
-    progress: number;
     title: string;
 }
 
@@ -62,7 +59,10 @@ export interface Project extends SanityBody {
     linkToBuild: string;
     liveUrl?: string;
     image: Image | null;
+    /** Screenshot or chart shown on the card; only real output, never a mock-up. */
+    preview?: { src: string; alt: string };
     summary: string;
+    result: string;
     technologies: Technology[];
 }
 
@@ -80,5 +80,6 @@ export interface Education extends SanityBody {
     location: string;
     dateStarted: string;
     dateEnded: string;
+    gpa?: string;
     coursework: string[];
 }

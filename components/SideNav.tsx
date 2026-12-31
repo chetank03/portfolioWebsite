@@ -1,38 +1,12 @@
-import React, { useEffect, useState } from "react";
-
-const SECTIONS = [
-  { id: "hero", label: "Home" },
-  { id: "about", label: "About" },
-  { id: "experience", label: "Experience" },
-  { id: "education", label: "Education" },
-  { id: "skills", label: "Skills" },
-  { id: "projects", label: "Projects" },
-  { id: "contact", label: "Contact" },
-];
+import React from "react";
+import { SECTIONS, useActiveSection } from "../utils/useActiveSection";
 
 export default function SideNav() {
-  const [activeId, setActiveId] = useState("hero");
-
-  useEffect(() => {
-    const sections = document.querySelectorAll("section[id]");
-    if (sections.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActiveId(entry.target.id);
-        });
-      },
-      { rootMargin: "-45% 0px -45% 0px" }
-    );
-
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
-  }, []);
+  const activeId = useActiveSection();
 
   return (
     <nav
-      aria-label="Section navigation"
+      aria-label="Section dots"
       className="fixed left-2 top-1/2 z-40 hidden -translate-y-1/2 flex-col md:flex"
     >
       {SECTIONS.map((section) => {
@@ -48,12 +22,12 @@ export default function SideNav() {
             <span
               aria-hidden="true"
               className={`h-2 w-2 shrink-0 rounded-full transition-all duration-300 ${
-                isActive ? "scale-150 bg-darkGreen" : "bg-grayColor/80"
+                isActive ? "scale-150 bg-accent" : "bg-muted/80"
               }`}
             />
             <span
-              className={`pointer-events-none absolute left-full whitespace-nowrap font-sans text-xs uppercase tracking-widest opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 ${
-                isActive ? "text-darkGreen" : "text-grayColor"
+              className={`pointer-events-none absolute left-full whitespace-nowrap rounded-md bg-card px-2 py-1 font-sans text-xs uppercase tracking-widest opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 ${
+                isActive ? "text-accent" : "text-muted"
               }`}
             >
               {section.label}
