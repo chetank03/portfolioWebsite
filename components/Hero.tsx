@@ -1,6 +1,6 @@
 import Link from "next/link";
 import React from "react";
-import { Cursor, useTypewriter } from "react-simple-typewriter";
+import { Cursor } from "react-simple-typewriter";
 import { PageInfo, Social } from "../typings";
 import BackgroundCircles from "./BackgroundCircles";
 import { SocialIcon } from "react-social-icons";
@@ -8,17 +8,6 @@ import { SocialIcon } from "react-social-icons";
 type Props = { pageInfo: PageInfo; socials: Social[] };
 
 export default function Hero({ pageInfo, socials }: Props) {
-  const [text] = useTypewriter({
-    words: [
-      "I build software with real technical depth.",
-      "I work across ML systems and product engineering.",
-      "I like shipping systems that can be inspected.",
-      "I am still a student and I still build seriously.",
-    ],
-    loop: true,
-    delaySpeed: 2000,
-  });
-
   return (
     <div className="relative h-screen flex flex-col space-y-8 items-center justify-center text-center overflow-hidden">
       <BackgroundCircles />
@@ -68,11 +57,28 @@ export default function Hero({ pageInfo, socials }: Props) {
             <Cursor cursorColor="#9DBB93" />
           </span>
         </h1>
-        <p className="mx-auto mt-6 max-w-2xl px-6 text-sm text-muted md:text-lg">
-          {text}
+        <p className="mx-auto mt-6 max-w-2xl px-6 text-base text-ink md:text-xl">
+          New grad software and ML engineer, NYU MS, May 2027. Open to full-time
+          roles.
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-3 px-6 pt-8 md:gap-4">
+          <a
+            href="/Chetan_Kodeboyina_Resume.pdf"
+            download
+            className="rounded-full border border-accentSoft bg-accentSoft px-6 py-3 text-sm font-semibold text-page transition-colors hover:border-accent hover:bg-accent"
+          >
+            Download resume
+          </a>
+          <a
+            href="#projects"
+            className="rounded-full border border-accent/60 px-6 py-3 text-sm font-semibold text-accent transition-colors hover:border-accent hover:bg-accent/10"
+          >
+            View projects
+          </a>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-center gap-3 px-6 pt-6 md:gap-4">
           <Link href="#about">
             <button className="heroButton">About</button>
           </Link>
