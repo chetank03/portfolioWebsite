@@ -27,8 +27,8 @@ export default function ContactMe({ pageInfo }: Props) {
 
       <div className="mx-auto flex flex-col space-y-4 md:space-y-5 lg:space-y-6 xl:space-y-6 2xl:space-y-10">
         <h3 className="text-xl md:text-2xl lg:text-3xl 2xl:text-4xl font-serif font-semibold text-center">
-          I have got just what you need.{" "}
-          <span className="decoration-accent/50 underline">Let&apos;s talk.</span>
+          Hiring for software or ML?{" "}
+          <span className="decoration-accent/50 underline">Email me.</span>
         </h3>
 
         <div className="space-y-1 md:space-y-3 lg:space-y-3 xl:space-y-3 2xl:space-y-5">

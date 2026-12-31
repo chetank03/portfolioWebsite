@@ -42,9 +42,8 @@ export default function About({ pageInfo }: Props) {
         </motion.div>
         <div className="space-y-5 md:space-y-6">
           <h3 className="text-xl md:text-4xl font-serif font-semibold">
-            Here is a{" "}
-            <span className=" underline decoration-accent/50">little</span>{" "}
-            background
+            Backend services, performance and{" "}
+            <span className="underline decoration-accent/50">machine learning</span>
           </h3>
           <p className="text-sm md:text-lg lg:text-lg">
             {pageInfo?.backgroundInformation}
