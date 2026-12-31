@@ -18,7 +18,7 @@ type Inputs = {
 export default function ContactMe({ pageInfo }: Props) {
   const { register, handleSubmit } = useForm<Inputs>();
   const onSubmit: SubmitHandler<Inputs> = (formData) => {
-    window.location.href = `mailto:${pageInfo.email}?subject=${encodeURIComponent(formData.subject)}&body=${encodeURIComponent(`Hi, my name is ${formData.name}. You can reach me at ${formData.email}. ${formData.message}`)}`;
+    window.location.assign(`mailto:${pageInfo.email}?subject=${encodeURIComponent(formData.subject)}&body=${encodeURIComponent(`Hi, my name is ${formData.name}. You can reach me at ${formData.email}. ${formData.message}`)}`);
   };
 
   return (
@@ -44,19 +44,19 @@ export default function ContactMe({ pageInfo }: Props) {
 
         <form
           onSubmit={handleSubmit(onSubmit)}
-          className="flex flex-col space-y-2 w-full max-w-xs md:w-fit md:max-w-none mx-auto"
+          className="flex flex-col space-y-2 w-full max-w-xs md:max-w-[464px] mx-auto"
         >
           <div className="md:flex md:space-x-2 space-y-2 md:space-y-0 ">
             <input
               {...register("name")}
               placeholder="Name"
-              className="contactInput w-full md:w-auto"
+              className="contactInput w-full min-w-0"
               type="text"
             />{" "}
             <input
               {...register("email")}
               placeholder="Email"
-              className="contactInput w-full md:w-auto"
+              className="contactInput w-full min-w-0"
               type="email"
             />
           </div>
