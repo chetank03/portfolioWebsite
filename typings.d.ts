@@ -80,5 +80,6 @@ export interface Education extends SanityBody {
     location: string;
     dateStarted: string;
     dateEnded: string;
+    gpa?: string;
     coursework: string[];
 }

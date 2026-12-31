@@ -50,6 +50,7 @@ export default function Education({ education }: Props) {
               <p className="mt-3 text-sm md:text-base text-grayColor">
                 {item.location} | {formatMonthYear(item.dateStarted)} -{" "}
                 {formatMonthYear(item.dateEnded)}
+                {item.gpa ? ` | GPA ${item.gpa}` : ""}
               </p>
               <div className="mt-5 flex flex-wrap justify-center gap-2">
                 {item.coursework.map((course) => (
