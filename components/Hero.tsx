@@ -1,15 +1,15 @@
 import Link from "next/link";
 import React from "react";
 import { Cursor } from "react-simple-typewriter";
-import { PageInfo, Social } from "../typings";
+import { Highlight, PageInfo, Social } from "../typings";
 import BackgroundCircles from "./BackgroundCircles";
 import { SocialIcon } from "react-social-icons";
 
-type Props = { pageInfo: PageInfo; socials: Social[] };
+type Props = { pageInfo: PageInfo; socials: Social[]; highlights: Highlight[] };
 
-export default function Hero({ pageInfo, socials }: Props) {
+export default function Hero({ pageInfo, socials, highlights }: Props) {
   return (
-    <div className="relative h-screen flex flex-col space-y-8 items-center justify-center text-center overflow-hidden">
+    <div className="relative min-h-screen py-24 flex flex-col space-y-8 items-center justify-center text-center overflow-hidden">
       <BackgroundCircles />
 
       <svg
@@ -61,6 +61,17 @@ export default function Hero({ pageInfo, socials }: Props) {
           New grad software and ML engineer, NYU MS, May 2027. Open to full-time
           roles.
         </p>
+
+        <ul className="mx-auto mt-8 grid max-w-5xl grid-cols-2 gap-x-4 gap-y-5 px-6 md:grid-cols-4 md:gap-x-8">
+          {highlights.map(({ value, label }) => (
+            <li key={value} className="border-t border-accent/40 pt-3">
+              <p className="whitespace-nowrap font-serif text-2xl font-semibold text-accent lg:text-3xl">
+                {value}
+              </p>
+              <p className="mt-1 text-xs text-muted md:text-sm">{label}</p>
+            </li>
+          ))}
+        </ul>
 
         <div className="flex flex-wrap items-center justify-center gap-3 px-6 pt-8 md:gap-4">
           <a

@@ -18,7 +18,8 @@ export default function Projects({ projects }: Props) {
         action={{ href: "https://github.com/chetank03", text: "View GitHub →" }}
       />
 
-      <div className="grid gap-6 md:grid-cols-2">
+      {/* The last featured project has no preview yet, so it keeps its natural height. */}
+      <div className="grid gap-6 md:grid-cols-2 md:[&>*:last-child]:self-start">
         {featured.map((project) => (
           <ProjectCard key={project._id} project={project} />
         ))}

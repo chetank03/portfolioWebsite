@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="960" height="600" font-family="'Noto Sans', system-ui, sans-serif">
+<title>Run time and memory before and after</title>
+<rect width="480" height="300" fill="#1E211C"/>
+<text x="24" y="34" font-size="19" fill="#EDE6D8" text-anchor="start" font-weight="600">Pricing one option at 50,000 steps</text>
+<text x="24" y="68" font-size="17" fill="#EDE6D8" text-anchor="start" font-weight="600">Run time</text>
+<text x="24" y="101" font-size="17" fill="#B0A995" text-anchor="start" font-weight="400">Before</text>
+<path d="M92 82h276.0q4.0 0 4.0 4.0v18.0q0 4.0 -4.0 4.0h-276.0z" fill="#7E7A6C"/>
+<text x="382.0" y="101" font-size="17" fill="#EDE6D8" text-anchor="start" font-weight="600">173 s</text>
+<text x="24" y="137" font-size="17" fill="#B0A995" text-anchor="start" font-weight="400">After</text>
+<path d="M92 118h1.3q1.3 0 1.3 1.3v23.4q0 1.3 -1.3 1.3h-1.3z" fill="#9DBB93"/>
+<text x="104.58959537572254" y="137" font-size="17" fill="#EDE6D8" text-anchor="start" font-weight="600">1.6 s</text>
+<text x="24" y="184" font-size="17" fill="#EDE6D8" text-anchor="start" font-weight="600">Memory</text>
+<text x="24" y="217" font-size="17" fill="#B0A995" text-anchor="start" font-weight="400">Before</text>
+<path d="M92 198h276.0q4.0 0 4.0 4.0v18.0q0 4.0 -4.0 4.0h-276.0z" fill="#7E7A6C"/>
+<text x="382.0" y="217" font-size="17" fill="#EDE6D8" text-anchor="start" font-weight="600">9.7 GB</text>
+<text x="24" y="253" font-size="17" fill="#B0A995" text-anchor="start" font-weight="400">After</text>
+<path d="M92 234h1.0q1.0 0 1.0 1.0v24.0q0 1.0 -1.0 1.0h-1.0z" fill="#9DBB93"/>
+<text x="104" y="253" font-size="17" fill="#EDE6D8" text-anchor="start" font-weight="600">0.4 MB</text>
+</svg>

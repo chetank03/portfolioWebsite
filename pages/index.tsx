@@ -1,7 +1,7 @@
 import Head from "next/head";
 import Education from "../components/Education";
 import Hero from "../components/Hero";
-import { Education as EducationType, Experience, PageInfo, Skill, Project, Social } from "../typings";
+import { Education as EducationType, Experience, Highlight, PageInfo, Skill, Project, Social } from "../typings";
 import About from "../components/About";
 import WorkExperience from "../components/WorkExperience";
 import Skills from "../components/Skills";
@@ -13,13 +13,20 @@ import { ArrowUpIcon } from "@heroicons/react/24/solid";
 import {
   experiences,
   education,
+  highlights,
   pageInfo,
   projects,
   skills,
   socials,
 } from "../data/portfolioData";
 
+const SITE_URL = "https://www.chetankodeboyina.com";
+const TITLE = "Chetan Kodeboyina | Portfolio";
+const DESCRIPTION =
+  "New grad software and ML engineer, NYU MS, May 2027. Backend services, performance work and machine learning, with measured results.";
+
 type Props = {
+  highlights: Highlight[];
   pageInfo: PageInfo;
   experiences: Experience[];
   education: EducationType[];
@@ -28,7 +35,7 @@ type Props = {
   socials: Social[];
 };
 
-const Home = ({ pageInfo, experiences, education, projects, skills, socials }: Props) => {
+const Home = ({ highlights, pageInfo, experiences, education, projects, skills, socials }: Props) => {
   return (
     <div className="bg-page bg-[radial-gradient(circle_at_top,#2B3028_0%,#1E211C_42%,#171A15_100%)] text-ink overflow-x-hidden z-0">
       <Head>
@@ -50,7 +57,17 @@ const Home = ({ pageInfo, experiences, education, projects, skills, socials }: P
           href="/favicon-16x16.png"
         />
         <link rel="manifest" href="/site.webmanifest" />
-        <title>Chetan Kodeboyina | Portfolio</title>
+        <title>{TITLE}</title>
+        <meta name="description" content={DESCRIPTION} />
+        <link rel="canonical" href={SITE_URL} />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={SITE_URL} />
+        <meta property="og:title" content={TITLE} />
+        <meta property="og:description" content={DESCRIPTION} />
+        <meta property="og:image" content={`${SITE_URL}/og.png`} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta name="twitter:card" content="summary_large_image" />
       </Head>
 
       <a
@@ -64,7 +81,7 @@ const Home = ({ pageInfo, experiences, education, projects, skills, socials }: P
 
       {/* Hero */}
       <section id="hero" tabIndex={-1} className="outline-none">
-        <Hero pageInfo={pageInfo} socials={socials} />
+        <Hero pageInfo={pageInfo} socials={socials} highlights={highlights} />
       </section>
 
       <main>
@@ -117,6 +134,7 @@ export default Home;
 export async function getStaticProps() {
   return {
     props: {
+      highlights,
       pageInfo,
       experiences,
       education,

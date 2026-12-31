@@ -1,4 +1,4 @@
-import { Education, Experience, PageInfo, Project, Skill, Social } from "../typings";
+import { Education, Experience, Highlight, PageInfo, Project, Skill, Social } from "../typings";
 
 const blankMeta = {
   _createdAt: "",
@@ -19,6 +19,14 @@ export const pageInfo: PageInfo = {
   name: "Chetan Kodeboyina",
   profilePic: null,
 };
+
+/** The numbers under the intro. Each one repeats a figure from the roles or projects below. */
+export const highlights: Highlight[] = [
+  { value: "6.5M", label: "codes read per day by the C‑TEL vision system I worked on" },
+  { value: "109x", label: "faster option pricing, from 173 to 1.6 seconds" },
+  { value: "48 to 100%", label: "validation accuracy, post-training a small language model" },
+  { value: "69%", label: "smaller initial JavaScript bundle in BigSMILES Viewer" },
+];
 
 export const socials: Social[] = [
   {
@@ -163,6 +171,10 @@ export const projects: Project[] = [
     title: "LoRA + GRPO Arithmetic Reasoning",
     linkToBuild: "https://github.com/chetank03/lora-grpo-reasoning",
     image: null,
+    preview: {
+      src: "/projects/lora-grpo.svg",
+      alt: "Bar chart of validation accuracy, starter baseline against final model: easy 97% to 100%, medium 45% to 100%, hard 3% to 100%.",
+    },
     summary:
       "Post-trains a 0.5B parameter language model to do multi-step arithmetic, using GRPO under a 1M trainable parameter budget.",
     result:
@@ -180,6 +192,10 @@ export const projects: Project[] = [
     title: "American Option Lattice Engine",
     linkToBuild: "https://github.com/chetank03/american-option-lattice-engine",
     image: null,
+    preview: {
+      src: "/projects/option-engine.svg",
+      alt: "Bar chart of a 50,000-step run before and after: run time 173 seconds to 1.6 seconds, memory 9.7 GB to 0.4 MB.",
+    },
     summary:
       "C++17 pricing engine for American and European options, checked against Black-Scholes.",
     result:
@@ -188,6 +204,28 @@ export const projects: Project[] = [
       { ...blankMeta, _id: "proj-tech-cpp-lattice", _type: "technology", image: null, title: "C++17" },
       { ...blankMeta, _id: "proj-tech-crr", _type: "technology", image: null, title: "CRR Lattice" },
       { ...blankMeta, _id: "proj-tech-quant", _type: "technology", image: null, title: "Quant Finance" },
+    ],
+  },
+  {
+    ...blankMeta,
+    _id: "project-bigsmiles",
+    _type: "project",
+    title: "BigSMILES Viewer",
+    linkToBuild: "https://github.com/chetank03/bigsmiles-viewer",
+    liveUrl: "https://bigsmiles-viewer.up.railway.app",
+    image: null,
+    preview: {
+      src: "/projects/bigsmiles-viewer.png",
+      alt: "BigSMILES Viewer showing polystyrene drawn as an interactive graph.",
+    },
+    summary:
+      "Web app that turns a subset of BigSMILES polymer notation into an interactive graph, with formula and weight for each unit.",
+    result:
+      "Cut the initial JavaScript bundle 69%, with accessibility audits running in CI.",
+    technologies: [
+      { ...blankMeta, _id: "proj-tech-fastapi-bigsmiles", _type: "technology", image: null, title: "FastAPI" },
+      { ...blankMeta, _id: "proj-tech-cytoscape-bigsmiles", _type: "technology", image: null, title: "Cytoscape.js" },
+      { ...blankMeta, _id: "proj-tech-rdkit-bigsmiles", _type: "technology", image: null, title: "RDKit" },
     ],
   },
   {
@@ -206,24 +244,6 @@ export const projects: Project[] = [
       { ...blankMeta, _id: "proj-tech-ray-train-neuralbudget", _type: "technology", image: null, title: "Ray Train" },
       { ...blankMeta, _id: "proj-tech-xgboost-neuralbudget", _type: "technology", image: null, title: "XGBoost" },
       { ...blankMeta, _id: "proj-tech-grafana-neuralbudget", _type: "technology", image: null, title: "Grafana" },
-    ],
-  },
-  {
-    ...blankMeta,
-    _id: "project-bigsmiles",
-    _type: "project",
-    title: "BigSMILES Viewer",
-    linkToBuild: "https://github.com/chetank03/bigsmiles-viewer",
-    liveUrl: "https://bigsmiles-viewer.up.railway.app",
-    image: null,
-    summary:
-      "Web app that turns a subset of BigSMILES polymer notation into an interactive graph, with formula and weight for each unit.",
-    result:
-      "Cut the initial JavaScript bundle 69%, with accessibility audits running in CI.",
-    technologies: [
-      { ...blankMeta, _id: "proj-tech-fastapi-bigsmiles", _type: "technology", image: null, title: "FastAPI" },
-      { ...blankMeta, _id: "proj-tech-cytoscape-bigsmiles", _type: "technology", image: null, title: "Cytoscape.js" },
-      { ...blankMeta, _id: "proj-tech-rdkit-bigsmiles", _type: "technology", image: null, title: "RDKit" },
     ],
   },
   {

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import React from "react";
 import { Project } from "../typings";
 
@@ -8,7 +9,18 @@ const linkClasses =
 
 export default function ProjectCard({ project }: Props) {
   return (
-    <article className="flex h-full flex-col rounded-3xl border border-accent/20 bg-card p-6 shadow-2xl shadow-black/30 md:p-8">
+    <article className="flex flex-col rounded-3xl border border-accent/20 bg-card p-6 shadow-2xl shadow-black/30 md:p-8">
+      {project.preview && (
+        <Image
+          src={project.preview.src}
+          alt={project.preview.alt}
+          width={960}
+          height={600}
+          // SVGs are already small and Next refuses to optimise them.
+          unoptimized={project.preview.src.endsWith(".svg")}
+          className="mb-6 w-full rounded-xl border border-accent/20"
+        />
+      )}
       <h3 className="font-serif text-xl font-semibold text-ink md:text-2xl">
         {project.title}
       </h3>

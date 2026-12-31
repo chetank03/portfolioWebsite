@@ -26,6 +26,11 @@ export interface PageInfo extends SanityBody {
     profilePic: Image | null;
 }
 
+export interface Highlight {
+    value: string;
+    label: string;
+}
+
 export interface Technology extends SanityBody {
     _type: 'technology';
     image: Image | null;
@@ -59,6 +64,8 @@ export interface Project extends SanityBody {
     linkToBuild: string;
     liveUrl?: string;
     image: Image | null;
+    /** Screenshot or chart shown on the card; only real output, never a mock-up. */
+    preview?: { src: string; alt: string };
     summary: string;
     result: string;
     technologies: Technology[];
