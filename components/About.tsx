@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import Image from "next/image";
 import React from "react";
 import { PageInfo } from "../typings";
 import SectionHeading from "./SectionHeading";
@@ -15,7 +16,7 @@ export default function About({ pageInfo }: Props) {
     >
       <SectionHeading label="about" />
 
-      <div className="flex flex-col items-center gap-12 text-center md:flex-row md:justify-evenly md:text-left">
+      <div className="flex flex-col items-center gap-12 text-center md:flex-row md:text-left">
         <motion.div
           initial={{
             x: -200,
@@ -29,22 +30,23 @@ export default function About({ pageInfo }: Props) {
             opacity: 1,
           }}
           viewport={{ once: true }}
-          className="flex h-52 w-52 flex-shrink-0 items-center justify-center rounded-full border border-accent/30 bg-gradient-to-br from-card to-accent/20 shadow-2xl shadow-accent/10 md:h-64 md:w-64 md:rounded-lg xl:h-[600px] xl:w-[500px]"
+          className="shrink-0"
         >
-          <div className="text-center px-8">
-            <p className="text-6xl xl:text-8xl font-serif font-semibold text-accent">CK</p>
-            <p className="mt-4 text-sm md:text-base uppercase tracking-[8px] text-muted">
-              Software Engineer
-            </p>
-          </div>
+          <Image
+            src="/chetan.jpg"
+            alt="Chetan Kodeboyina"
+            width={256}
+            height={256}
+            className="h-52 w-52 rounded-3xl border border-accent/30 object-cover shadow-2xl shadow-black/30 md:h-64 md:w-64"
+          />
         </motion.div>
-        <div className="space-y-5 md:space-y-10 px-0 md:px-10">
+        <div className="space-y-5 md:space-y-6">
           <h3 className="text-xl md:text-4xl font-serif font-semibold">
             Here is a{" "}
             <span className=" underline decoration-accent/50">little</span>{" "}
             background
           </h3>
-          <p className="text-sm md:text-lg lg:text-lg text-justify">
+          <p className="text-sm md:text-lg lg:text-lg">
             {pageInfo?.backgroundInformation}
           </p>
         </div>
