@@ -146,7 +146,7 @@ export const experiences: Experience[] = [
     location: "Hyderabad, India",
     points: [
       "Improved real-time client workflow response times 50% by re-architecting a legacy PHP monolith into 4 Django and FastAPI microservices exposing 15+ REST endpoints and WebSocket channels.",
-      "Cut end-to-end recognition time 40% by serving a PyTorch detector through ONNX Runtime behind an HTTP service, decoding 2D codes at 97% success under harsh plant lighting, roughly 6.5M codes per day across 15 production lines.",
+      "Cut end-to-end recognition time 40% by serving a PyTorch detector through ONNX Runtime behind an HTTP service, decoding 2D codes at 97% success under harsh plant lighting, roughly 6.5M codes per day across more than 15 production lines at multiple sites.",
       "Reduced median API latency from 800ms to 200ms at 500+ requests per hour through response caching, bounded retries, and request-path profiling.",
       "Built a PyQt5 and OpenCV operator application driving industrial cameras at 75 items per minute, cutting manual tracking errors 30% and refining its interface after shop floor feedback showed users could not tell why scanning had paused.",
     ],
@@ -323,7 +323,7 @@ export const projects: Project[] = [
     linkToBuild: "",
     image: null,
     summary:
-      "A YOLOv8 detection and decoding pipeline for QR and Data Matrix codes, resolving up to 100 codes in a single frame. This is the model behind the recognition work in my C-TEL role: served through ONNX Runtime behind an HTTP service, it decodes at 97% success under harsh plant lighting across roughly 6.5M codes per day on 15 production lines, and cut end-to-end recognition time 40%.",
+      "A YOLOv8 detection and decoding pipeline for QR and Data Matrix codes, resolving up to 100 codes in a single frame. This is the model behind the recognition work in my C-TEL role: served through ONNX Runtime behind an HTTP service, it decodes at 97% success under harsh plant lighting across roughly 6.5M codes per day on more than 15 production lines at multiple sites, and cut end-to-end recognition time 40%.",
     technologies: [
       { ...blankMeta, _id: "proj-tech-cnn", _type: "technology", image: null, progress: 78, title: "YOLOv8" },
       { ...blankMeta, _id: "proj-tech-pytorch-cv", _type: "technology", image: null, progress: 76, title: "PyTorch" },
