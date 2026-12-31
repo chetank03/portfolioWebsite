@@ -34,11 +34,11 @@ export default function ContactMe({ pageInfo }: Props) {
         <div className="space-y-1 md:space-y-3 lg:space-y-3 xl:space-y-3 2xl:space-y-5">
           <div className="flex items-center space-x-5 justify-center">
             <EnvelopeIcon className="text-accent h-7 w-7 animate-pulse" />
-            <p className="text-lg md:text-2xl lg:text-2xl">{pageInfo.email}</p>
+            <p className="text-base md:text-xl">{pageInfo.email}</p>
           </div>
           <div className="flex items-center space-x-5 justify-center">
             <MapPinIcon className="text-accent h-7 w-7 animate-pulse" />
-            <p className="text-lg md:text-2xl lg:text-2xl">{pageInfo.address}</p>
+            <p className="text-base md:text-xl">{pageInfo.address}</p>
           </div>
         </div>
 

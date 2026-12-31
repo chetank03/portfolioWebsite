@@ -45,7 +45,7 @@ export default function About({ pageInfo }: Props) {
             Backend services, performance and{" "}
             <span className="underline decoration-accent/50">machine learning</span>
           </h3>
-          <p className="text-sm md:text-lg lg:text-lg">
+          <p className="text-base md:text-lg">
             {pageInfo?.backgroundInformation}
           </p>
         </div>
