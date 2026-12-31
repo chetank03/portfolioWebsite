@@ -62,7 +62,7 @@ export default function Hero({ pageInfo, socials, highlights }: Props) {
           roles.
         </p>
 
-        <ul className="mx-auto mt-8 grid max-w-5xl grid-cols-2 gap-x-4 gap-y-5 px-6 md:grid-cols-4 md:gap-x-8">
+        <ul className="mx-auto mt-8 grid max-w-5xl grid-cols-2 gap-x-4 gap-y-5 px-6 md:grid-cols-4 md:gap-x-8 md:px-16">
           {highlights.map(({ value, label }) => (
             <li key={value} className="border-t border-accent/40 pt-3">
               <p className="whitespace-nowrap font-serif text-2xl font-semibold text-accent lg:text-3xl">
