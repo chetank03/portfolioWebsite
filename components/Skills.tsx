@@ -17,19 +17,11 @@ export default function Skills({ skills }: Props) {
     >
       <SectionHeading label="skills" />
 
-      <p className="-mt-8 mb-10 uppercase tracking-[3px] text-muted text-sm">
-        Hover over a skill for current proficiency
-      </p>
-
-      <div className="grid grid-cols-4 gap-4 md:gap-5 justify-items-center">
-        {skills?.slice(0, skills.length / 2).map((skill) => (
+      <ul className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+        {skills.map((skill) => (
           <Skill key={skill._id} skill={skill} />
         ))}
-
-        {skills?.slice(skills.length / 2, skills.length).map((skill) => (
-          <Skill key={skill._id} skill={skill} directionLeft />
-        ))}
-      </div>
+      </ul>
 
       <div className="mt-12 space-y-8 border-t border-muted/40 pt-8">
         {skillGroups.map((group) => (

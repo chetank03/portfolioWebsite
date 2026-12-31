@@ -23,14 +23,12 @@ export interface PageInfo extends SanityBody {
     role: string;
     heroImage: Image | null;
     name: string;
-    phoneNumber: string;
     profilePic: Image | null;
 }
 
 export interface Technology extends SanityBody {
     _type: 'technology';
     image: Image | null;
-    progress: number;
     title: string;
 }
 
@@ -38,7 +36,6 @@ export interface Skill extends SanityBody {
     _type: 'skill';
     image: Image | null;
     iconUrl?: string;
-    progress: number;
     title: string;
 }
 
@@ -63,6 +60,7 @@ export interface Project extends SanityBody {
     liveUrl?: string;
     image: Image | null;
     summary: string;
+    result: string;
     technologies: Technology[];
 }
 

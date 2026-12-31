@@ -49,7 +49,7 @@ export default function ExperienceCard({ experience }: Props) {
             <span aria-hidden="true" className="mt-1 shrink-0 text-accent">
               &#9656;
             </span>
-            <span className="text-justify">{point}</span>
+            <span>{point}</span>
           </li>
         ))}
       </ul>

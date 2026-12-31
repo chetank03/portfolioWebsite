@@ -1,5 +1,5 @@
 import React from "react";
-import { PhoneIcon, MapPinIcon, EnvelopeIcon } from "@heroicons/react/24/solid";
+import { MapPinIcon, EnvelopeIcon } from "@heroicons/react/24/solid";
 import { useForm, SubmitHandler } from "react-hook-form";
 import { PageInfo } from "../typings";
 import SectionHeading from "./SectionHeading";
@@ -32,10 +32,6 @@ export default function ContactMe({ pageInfo }: Props) {
         </h3>
 
         <div className="space-y-1 md:space-y-3 lg:space-y-3 xl:space-y-3 2xl:space-y-5">
-          <div className="flex items-center space-x-5 justify-center">
-            <PhoneIcon className="text-accent h-7 w-7 animate-pulse" />
-            <p className="text-lg md:text-2xl lg:text-2xl">{pageInfo.phoneNumber}</p>
-          </div>
           <div className="flex items-center space-x-5 justify-center">
             <EnvelopeIcon className="text-accent h-7 w-7 animate-pulse" />
             <p className="text-lg md:text-2xl lg:text-2xl">{pageInfo.email}</p>
