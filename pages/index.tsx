@@ -7,7 +7,7 @@ import WorkExperience from "../components/WorkExperience";
 import Skills from "../components/Skills";
 import Projects from "../components/Projects";
 import ContactMe from "../components/ContactMe";
-import SideNav from "../components/SideNav";
+import TopNav from "../components/TopNav";
 import Link from "next/link";
 import { ArrowUpIcon } from "@heroicons/react/24/solid";
 import {
@@ -75,11 +75,11 @@ const Home = ({ pageInfo, experiences, education, projects, skills, socials }: P
         Skip to content
       </a>
 
-      <SideNav />
+      <TopNav socials={socials} />
 
       {/* Hero */}
       <section id="hero" tabIndex={-1} className="outline-none">
-        <Hero pageInfo={pageInfo} socials={socials} />
+        <Hero />
       </section>
 
       <main>

@@ -1,43 +1,20 @@
-import Link from "next/link";
 import React from "react";
-import { Cursor } from "react-simple-typewriter";
-import { PageInfo, Social } from "../typings";
-import { SocialIcon } from "react-social-icons";
+import Lattice from "./Lattice";
 
-type Props = { pageInfo: PageInfo; socials: Social[] };
-
-export default function Hero({ pageInfo, socials }: Props) {
+export default function Hero() {
   return (
-    <div className="relative min-h-screen py-24 flex flex-col items-center justify-center text-center overflow-hidden">
-      <div className="absolute left-6 top-8 z-20 flex items-center justify-start gap-3 px-5 md:left-16 xl:left-24">
-        {socials.map((social) => (
-          <SocialIcon
-            key={social._id}
-            url={social.url}
-            fgColor="#B0A995"
-            bgColor="transparent"
-            className="!h-10 !w-10"
-          />
-        ))}
-      </div>
-
-      <div className="z-20">
-        <p className="text-sm uppercase text-muted pb-4 tracking-[10px] md:tracking-[15px]">
-          {pageInfo?.role}
-        </p>
-        <h1 className="px-6 font-serif text-4xl font-semibold text-ink md:px-16 md:text-6xl lg:text-7xl">
-          hi, <span className="text-accent">chetan</span> here.
-          {/* Decorative, so kept out of the heading's accessible name. */}
-          <span aria-hidden="true">
-            <Cursor cursorColor="#9DBB93" />
-          </span>
+    <div className="mx-auto grid min-h-screen max-w-6xl content-center items-center gap-10 px-6 pb-16 pt-28 md:grid-cols-2 md:gap-14 md:px-16">
+      <div className="md:order-2">
+        <h1 className="font-serif text-5xl font-semibold leading-tight text-ink lg:text-6xl">
+          Chetan <span className="text-accent">Kodeboyina</span>
         </h1>
-        <p className="mx-auto mt-6 max-w-2xl px-6 text-base text-ink md:text-xl">
-          New grad software and ML engineer, NYU MS, May 2027. Open to full-time
-          roles.
+        <p className="mt-6 max-w-lg text-base leading-relaxed text-muted md:text-lg">
+          New grad software and ML engineer in New York, finishing an MS at NYU
+          in May 2027. I build backend services and machine learning systems,
+          and track down why slow things are slow. Open to full-time roles.
         </p>
 
-        <div className="flex flex-wrap items-center justify-center gap-3 px-6 pt-12 md:gap-4">
+        <div className="mt-10 flex flex-wrap gap-3 md:gap-4">
           <a
             href="/Chetan_Kodeboyina_Resume.pdf"
             download
@@ -52,28 +29,15 @@ export default function Hero({ pageInfo, socials }: Props) {
             View projects
           </a>
         </div>
-
-        <div className="flex flex-wrap items-center justify-center gap-3 px-6 pt-6 md:gap-4">
-          <Link href="#about">
-            <button className="heroButton">About</button>
-          </Link>
-          <Link href="#experience">
-            <button className="heroButton">Experience</button>
-          </Link>
-          <Link href="#education">
-            <button className="heroButton">Education</button>
-          </Link>
-          <Link href="#skills">
-            <button className="heroButton">Skills</button>
-          </Link>
-          <Link href="#projects">
-            <button className="heroButton">Projects</button>
-          </Link>
-          <Link href="#contact">
-            <button className="heroButton">Contact</button>
-          </Link>
-        </div>
       </div>
+
+      <figure className="mx-auto w-full max-w-xs md:order-1 md:max-w-none">
+        <Lattice />
+        <figcaption className="mt-4 text-center text-xs text-muted">
+          A binomial lattice, as in my option pricing engine. Move over it to
+          tilt the odds.
+        </figcaption>
+      </figure>
     </div>
   );
 }

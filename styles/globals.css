@@ -8,11 +8,13 @@ body {
   font-family: "Noto Sans JP", sans-serif;
 }
 
-@layer components {
-  .heroButton {
-    @apply px-3 md:px-6 py-2 border border-accent/20 rounded-full uppercase text-xs tracking-widest text-muted transition-all hover:border-accent/70 hover:text-accent;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
+}
 
+@layer components {
   .contactInput {
     @apply outline-none bg-card rounded-lg border border-accent/10 border-b-2 px-6 py-3 md:py-4 text-ink placeholder-muted/70 transition-all focus:border-accent/60 focus:text-ink hover:border-accent/40;
   }
