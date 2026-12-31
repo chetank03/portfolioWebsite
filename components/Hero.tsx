@@ -1,12 +1,12 @@
 import Link from "next/link";
 import React from "react";
 import { Cursor } from "react-simple-typewriter";
-import { Highlight, PageInfo, Social } from "../typings";
+import { PageInfo, Social } from "../typings";
 import { SocialIcon } from "react-social-icons";
 
-type Props = { pageInfo: PageInfo; socials: Social[]; highlights: Highlight[] };
+type Props = { pageInfo: PageInfo; socials: Social[] };
 
-export default function Hero({ pageInfo, socials, highlights }: Props) {
+export default function Hero({ pageInfo, socials }: Props) {
   return (
     <div className="relative min-h-screen py-24 flex flex-col items-center justify-center text-center overflow-hidden">
       <div className="absolute left-6 top-8 z-20 flex items-center justify-start gap-3 px-5 md:left-16 xl:left-24">
@@ -36,17 +36,6 @@ export default function Hero({ pageInfo, socials, highlights }: Props) {
           New grad software and ML engineer, NYU MS, May 2027. Open to full-time
           roles.
         </p>
-
-        <ul className="mx-auto mt-12 grid max-w-5xl grid-cols-2 gap-x-4 gap-y-5 px-6 md:grid-cols-4 md:gap-x-8 md:px-16">
-          {highlights.map(({ value, label }) => (
-            <li key={value} className="border-t border-accent/40 pt-3">
-              <p className="whitespace-nowrap font-serif text-2xl font-semibold text-accent lg:text-3xl">
-                {value}
-              </p>
-              <p className="mt-1 text-xs text-muted md:text-sm">{label}</p>
-            </li>
-          ))}
-        </ul>
 
         <div className="flex flex-wrap items-center justify-center gap-3 px-6 pt-12 md:gap-4">
           <a

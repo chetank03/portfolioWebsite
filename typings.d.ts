@@ -26,11 +26,6 @@ export interface PageInfo extends SanityBody {
     profilePic: Image | null;
 }
 
-export interface Highlight {
-    value: string;
-    label: string;
-}
-
 export interface Technology extends SanityBody {
     _type: 'technology';
     image: Image | null;

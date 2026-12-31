@@ -1,4 +1,4 @@
-import { Education, Experience, Highlight, PageInfo, Project, Skill, Social } from "../typings";
+import { Education, Experience, PageInfo, Project, Skill, Social } from "../typings";
 
 const blankMeta = {
   _createdAt: "",
@@ -19,14 +19,6 @@ export const pageInfo: PageInfo = {
   name: "Chetan Kodeboyina",
   profilePic: null,
 };
-
-/** The numbers under the intro. Each one repeats a figure from the roles or projects below. */
-export const highlights: Highlight[] = [
-  { value: "6.5M", label: "codes read per day by the C‑TEL vision system I worked on" },
-  { value: "109x", label: "faster option pricing, from 173 to 1.6 seconds" },
-  { value: "48 to 100%", label: "validation accuracy, post-training a small language model" },
-  { value: "69%", label: "smaller initial JavaScript bundle in BigSMILES Viewer" },
-];
 
 export const socials: Social[] = [
   {
