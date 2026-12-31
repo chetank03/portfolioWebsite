@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "next/link";
 import Lattice from "./Lattice";
 
 export default function Hero() {
@@ -15,13 +16,12 @@ export default function Hero() {
         </p>
 
         <div className="mt-10 flex flex-wrap gap-3 md:gap-4">
-          <a
-            href="/Chetan_Kodeboyina_Resume.pdf"
-            download
+          <Link
+            href="/resume"
             className="rounded-full border border-accentSoft bg-accentSoft px-6 py-3 text-sm font-semibold text-page transition-colors hover:border-accent hover:bg-accent"
           >
-            Download resume
-          </a>
+            View resume
+          </Link>
           <a
             href="#projects"
             className="rounded-full border border-accent/60 px-6 py-3 text-sm font-semibold text-accent transition-colors hover:border-accent hover:bg-accent/10"
