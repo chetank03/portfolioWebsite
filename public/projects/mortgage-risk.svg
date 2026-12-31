@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="960" height="600" font-family="'Noto Sans', system-ui, sans-serif">
+<title>Mortgage default rate by house price change</title>
+<rect width="480" height="300" fill="#1E211C"/>
+<text x="24" y="34" font-size="19" fill="#EDE6D8" text-anchor="start" font-weight="600">Mortgages in default within 12 months</text>
+<text x="24" y="60" font-size="16" fill="#B0A995" text-anchor="start" font-weight="400">By change in local house prices since the loan</text>
+<path d="M36 256v-146.0q0 -4 4 -4h48q4 0 4 4v146.0z" fill="#9DBB93"/>
+<text x="64" y="98.0" font-size="17" fill="#EDE6D8" text-anchor="middle" font-weight="600">11.5%</text>
+<text x="64" y="280" font-size="14" fill="#B0A995" text-anchor="middle" font-weight="400">Fell 20%+</text>
+<path d="M124 256v-87.1q0 -4 4 -4h48q4 0 4 4v87.1z" fill="#9DBB93"/>
+<text x="152" y="156.90052356020942" font-size="17" fill="#EDE6D8" text-anchor="middle" font-weight="600">7.0%</text>
+<text x="152" y="280" font-size="14" fill="#B0A995" text-anchor="middle" font-weight="400">Fell 10-20%</text>
+<path d="M212 256v-43.4q0 -4 4 -4h48q4 0 4 4v43.4z" fill="#9DBB93"/>
+<text x="240" y="200.61780104712042" font-size="17" fill="#EDE6D8" text-anchor="middle" font-weight="600">3.6%</text>
+<text x="240" y="280" font-size="14" fill="#B0A995" text-anchor="middle" font-weight="400">Fell 0-10%</text>
+<path d="M300 256v-16.4q0 -4 4 -4h48q4 0 4 4v16.4z" fill="#9DBB93"/>
+<text x="328" y="227.58115183246073" font-size="17" fill="#EDE6D8" text-anchor="middle" font-weight="600">1.6%</text>
+<text x="328" y="280" font-size="14" fill="#B0A995" text-anchor="middle" font-weight="400">Rose 0-20%</text>
+<path d="M388 256v-3.7q0 -4 4 -4h48q4 0 4 4v3.7z" fill="#9DBB93"/>
+<text x="416" y="240.27748691099475" font-size="17" fill="#EDE6D8" text-anchor="middle" font-weight="600">0.6%</text>
+<text x="416" y="280" font-size="14" fill="#B0A995" text-anchor="middle" font-weight="400">Rose 20%+</text>
+<path d="M24 256.5H456" stroke="#B0A995" stroke-opacity=".5"/>
+</svg>

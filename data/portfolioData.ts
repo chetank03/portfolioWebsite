@@ -154,7 +154,7 @@ export const experiences: Experience[] = [
   },
 ];
 
-/** The first four are featured in the grid; the rest sit under "More projects". */
+/** The first six are featured in the grid; the rest sit under "More projects". */
 export const projects: Project[] = [
   {
     ...blankMeta,
@@ -204,6 +204,30 @@ export const projects: Project[] = [
   },
   {
     ...blankMeta,
+    _id: "project-mortgage",
+    _type: "project",
+    title: "Mortgage Credit Risk at Scale",
+    linkToBuild: "https://github.com/chetank03/mortgage-credit-risk-analytics",
+    image: null,
+    preview: {
+      src: "/projects/mortgage-risk.svg",
+      alt: "Bar chart of 12-month default rate by house price change: fell 20% or more 11.5%, fell 10 to 20% 7.0%, fell up to 10% 3.6%, rose up to 20% 1.6%, rose 20% or more 0.6%.",
+    },
+    summary:
+      "Predicts which US mortgages will fall seriously behind in the next 12 months, from 36 quarters of Freddie Mac loan data. Built in a team of three.",
+    details:
+      "PySpark, Hadoop and Hive turn the raw loan files into one table with a row per loan per year. Every model is tested only on later years than it was trained on. The best pandemic score came from a GRU sequence model that had seen nothing after 2019.",
+    result:
+      "72.1M row panel, and 0.87 ROC-AUC on the 2020-21 pandemic slice.",
+    technologies: [
+      { ...blankMeta, _id: "proj-tech-pyspark-mortgage", _type: "technology", image: null, title: "PySpark" },
+      { ...blankMeta, _id: "proj-tech-hadoop-mapreduce-mortgage", _type: "technology", image: null, title: "Hadoop MapReduce" },
+      { ...blankMeta, _id: "proj-tech-hive-mortgage", _type: "technology", image: null, title: "Hive" },
+      { ...blankMeta, _id: "proj-tech-xgboost-mortgage", _type: "technology", image: null, title: "XGBoost" },
+    ],
+  },
+  {
+    ...blankMeta,
     _id: "project-bigsmiles",
     _type: "project",
     title: "BigSMILES Viewer",
@@ -228,6 +252,29 @@ export const projects: Project[] = [
   },
   {
     ...blankMeta,
+    _id: "project-orbital",
+    _type: "project",
+    title: "Orbital Transformer, World Model Probes",
+    linkToBuild: "https://github.com/chetank03/newton-kepler-probes",
+    image: null,
+    preview: {
+      src: "/projects/orbital-probes.svg",
+      alt: "Bar chart of probe accuracy before and after training: orbit shape 0.995 to 0.998, force 0.85 to 0.96.",
+    },
+    summary:
+      "Tests whether a small transformer trained to predict planetary orbits really learns physics, by reproducing and extending an ICML 2026 paper.",
+    details:
+      "Over 151 training runs, I compared trained networks with untrained ones. Orbit shape could be read almost as well before any training, so it says little about what the model learned. The force of gravity, seen from two past positions, was learned.",
+    result:
+      "Editing the network's force reading moved its predictions the way physics says; random edits of the same size did not.",
+    technologies: [
+      { ...blankMeta, _id: "proj-tech-pytorch-orbital", _type: "technology", image: null, title: "PyTorch" },
+      { ...blankMeta, _id: "proj-tech-numpy-orbital", _type: "technology", image: null, title: "NumPy" },
+      { ...blankMeta, _id: "proj-tech-scikit-learn-orbital", _type: "technology", image: null, title: "scikit-learn" },
+    ],
+  },
+  {
+    ...blankMeta,
     _id: "project-neuralbudget",
     _type: "project",
     title: "NeuralBudget, ML Platform",
@@ -244,26 +291,6 @@ export const projects: Project[] = [
       { ...blankMeta, _id: "proj-tech-ray-train-neuralbudget", _type: "technology", image: null, title: "Ray Train" },
       { ...blankMeta, _id: "proj-tech-xgboost-neuralbudget", _type: "technology", image: null, title: "XGBoost" },
       { ...blankMeta, _id: "proj-tech-grafana-neuralbudget", _type: "technology", image: null, title: "Grafana" },
-    ],
-  },
-  {
-    ...blankMeta,
-    _id: "project-mortgage",
-    _type: "project",
-    title: "Mortgage Credit Risk at Scale",
-    linkToBuild: "https://github.com/chetank03/mortgage-credit-risk-analytics",
-    image: null,
-    summary:
-      "PySpark, Hadoop and Hive pipeline over 36 quarters of Freddie Mac loan data, feeding credit risk models.",
-    details:
-      "I compared Spark MLlib, XGBoost and a GRU sequence model, always testing on later years than the training data. The pandemic score comes from the GRU, trained only on data through 2019.",
-    result:
-      "72.1M row panel, and 0.87 ROC-AUC on the 2020-21 pandemic slice.",
-    technologies: [
-      { ...blankMeta, _id: "proj-tech-pyspark-mortgage", _type: "technology", image: null, title: "PySpark" },
-      { ...blankMeta, _id: "proj-tech-hadoop-mapreduce-mortgage", _type: "technology", image: null, title: "Hadoop MapReduce" },
-      { ...blankMeta, _id: "proj-tech-hive-mortgage", _type: "technology", image: null, title: "Hive" },
-      { ...blankMeta, _id: "proj-tech-xgboost-mortgage", _type: "technology", image: null, title: "XGBoost" },
     ],
   },
   {
