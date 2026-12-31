@@ -26,7 +26,7 @@ export const socials: Social[] = [
     _id: "social-linkedin",
     _type: "social",
     title: "LinkedIn",
-    url: "https://linkedin.com/in/chetan-kodeboyina-b229a8219/",
+    url: "https://www.linkedin.com/in/chetankodeboyina/",
   },
   {
     ...blankMeta,
