@@ -169,6 +169,8 @@ export const projects: Project[] = [
     },
     summary:
       "Post-trains a 0.5B parameter language model to do multi-step arithmetic, using GRPO under a 1M trainable parameter budget.",
+    details:
+      "The model first learns from step-by-step solutions it wrote itself, kept only when the final answer is right, then improves through reinforcement learning. Over 60+ logged runs, I traced the remaining errors to four-digit subtraction.",
     result:
       "Validation accuracy from 48% to 100%, and 0.998 on the private Kaggle leaderboard.",
     technologies: [
@@ -190,6 +192,8 @@ export const projects: Project[] = [
     },
     summary:
       "C++17 pricing engine for American and European options, checked against Black-Scholes.",
+    details:
+      "Removing two power calculations from every node gave the 109x speedup, and keeping one level of the tree instead of all of it cut the memory. The 30 automated checks also exposed a bug that let negative probabilities through and corrupted prices.",
     result:
       "A 50,000-step run went from 173 to 1.6 seconds, and from 9.7 GB to 0.4 MB of memory.",
     technologies: [
@@ -212,8 +216,10 @@ export const projects: Project[] = [
     },
     summary:
       "Web app that turns a subset of BigSMILES polymer notation into an interactive graph, with formula and weight for each unit.",
+    details:
+      "I wrote the parser and documented exactly which notation it supports, and RDKit works out the chemistry. API and browser tests run in CI, where an accessibility audit caught a real colour contrast failure.",
     result:
-      "Cut the initial JavaScript bundle 69%, with accessibility audits running in CI.",
+      "Cut the initial JavaScript bundle 69%, from 632 KB to 197 KB.",
     technologies: [
       { ...blankMeta, _id: "proj-tech-fastapi-bigsmiles", _type: "technology", image: null, title: "FastAPI" },
       { ...blankMeta, _id: "proj-tech-cytoscape-bigsmiles", _type: "technology", image: null, title: "Cytoscape.js" },
@@ -229,6 +235,8 @@ export const projects: Project[] = [
     image: null,
     summary:
       "ML platform for transaction categorisation, anomaly detection and forecasting in a finance app. I owned training in a team of three.",
+    details:
+      "Every retrained model is scored in MLflow and blocked from release if it falls short. Training runs on Ray Train and resumes after an interruption instead of starting over, and Grafana tracks model versions, prediction volume and latency.",
     result:
       "The MLflow quality gate caught 2 weak retrained models before deploy.",
     technologies: [
@@ -247,6 +255,8 @@ export const projects: Project[] = [
     image: null,
     summary:
       "PySpark, Hadoop and Hive pipeline over 36 quarters of Freddie Mac loan data, feeding credit risk models.",
+    details:
+      "I compared Spark MLlib, XGBoost and a GRU sequence model, always testing on later years than the training data. The pandemic score comes from the GRU, trained only on data through 2019.",
     result:
       "72.1M row panel, and 0.87 ROC-AUC on the 2020-21 pandemic slice.",
     technologies: [
@@ -265,6 +275,8 @@ export const projects: Project[] = [
     image: null,
     summary:
       "Trading research pipeline from data ingestion to a daily paper trade, with the execution simulator in C++.",
+    details:
+      "It chooses between Ridge and gradient boosted models for each ticker using walk-forward validation. The simulator compares immediate, TWAP and VWAP fills under a cap on daily volume.",
     result:
       "Reports results only on held-out data, with 27 tests in CI.",
     technologies: [
@@ -283,6 +295,8 @@ export const projects: Project[] = [
     image: null,
     summary:
       "A 159M parameter language model written from scratch in PyTorch with a teammate. I built the architecture, pretraining and generation interface.",
+    details:
+      "The attention, RMSNorm and SwiGLU layers are written by hand, not taken from a library. The model is then aligned on preference data with a hand-written DPO objective.",
     result:
       "Memory stays constant during generation, where a standard transformer's cache keeps growing.",
     technologies: [
@@ -300,6 +314,8 @@ export const projects: Project[] = [
     image: null,
     summary:
       "Image classifiers tuned under a strict 5M parameter cap, across 33 experiments and 5 architectures.",
+    details:
+      "I tested ResNet, Wide ResNet and Shake-Shake models with distillation and more than ten augmentation schemes. Blur and zoom-out augmentation raised held-out accuracy by 3.2 and 2.8 points without hurting clean images.",
     result:
       "0.911 leaderboard accuracy, 3.7 points over baseline.",
     technologies: [
@@ -318,6 +334,8 @@ export const projects: Project[] = [
     image: null,
     summary:
       "Turns a frontier model's answer into a tested skill that a cheaper model can reuse. In a team of two, I built the Svelte console.",
+    details:
+      "When the database schema changes, the system repairs its own skills. My console shows how each answer was produced, along with skill history, past runs and repairs.",
     result:
       "As a team, 30 of 30 held-out questions correct at $0.0031 each, against $0.00408 for the frontier model alone.",
     technologies: [
@@ -335,6 +353,8 @@ export const projects: Project[] = [
     image: null,
     summary:
       "Two Scala compilers: a functional language to LLVM-IR, and an imperative language to JVM bytecode.",
+    details:
+      "Each goes all the way from lexer to generated code. The lexing is based on regular expression derivatives, and the functional compiler goes through a continuation-passing step before LLVM-IR.",
     result:
       "Compiled programs include Mandelbrot and Towers of Hanoi.",
     technologies: [
@@ -352,6 +372,8 @@ export const projects: Project[] = [
     image: null,
     summary:
       "The YOLOv8 detection and decoding pipeline for QR and Data Matrix codes behind my C-TEL work.",
+    details:
+      "It handles harsh plant lighting and can resolve up to 100 codes in a single frame. I moved the model to ONNX Runtime and later put the pipeline behind an HTTP API.",
     result:
       "97% decode success across roughly 6.5M codes per day.",
     technologies: [
@@ -370,6 +392,8 @@ export const projects: Project[] = [
     image: null,
     summary:
       "Wrist-worn prototype in embedded C++ that detects tremor, dyskinesia and freezing of gait from motion data.",
+    details:
+      "It samples a motion sensor at 52 Hz and streams status to a companion device over Bluetooth. If the sensor has trouble, it samples more slowly instead of stalling. This is a prototype, not a clinical device.",
     result:
       "Runs a 256-point FFT on the device, and confirms over 3 windows to suppress false alerts.",
     technologies: [
@@ -388,6 +412,8 @@ export const projects: Project[] = [
     image: null,
     summary:
       "India-Italy trade analytics platform with a Django REST backend and React dashboard.",
+    details:
+      "It breaks trade down by year, sector and product, imports spreadsheets, and has an admin approval workflow. The tests also guard against counting product rows and their totals twice.",
     result:
       "21 endpoints, with 24 tests covering the aggregation rules and admin access.",
     technologies: [
@@ -406,6 +432,8 @@ export const projects: Project[] = [
     image: null,
     summary:
       "Client site for an art-installation studio, built in Next.js from a Figma design.",
+    details:
+      "I built the admin area behind it, covering the portfolio, listings, journal and enquiries, with a rich text editor for journal posts.",
     result:
       "The owner runs the portfolio, journal and enquiries without a developer.",
     technologies: [
